@@ -1,112 +1,83 @@
 
 package escinema;
 
+import java.util.ArrayList;
+
 public class Cinema {
 
-    private int[] sinistra = new int[100];
-    private int[] centrale = new int[100];
-    private int[] destra = new int[100];
+    private ArrayList<Integer> sinistra = new ArrayList<Integer>();
+    private ArrayList<Integer> centrale = new ArrayList<Integer>();
+    private ArrayList<Integer> destra = new ArrayList<Integer>();
 
-    private int contSinistra = 0;
-    private int contCentrale = 0;
-    private int contDestra = 0;
+    private int numeroSpettatori;
 
-    public int[] getSinistra() {
-        return sinistra;
+    public ArrayList<Integer> getSinistra() {
+        return new ArrayList<Integer>(sinistra);
     }
 
-    public void setSinistra(int[] sinistra) {
-        this.sinistra = sinistra;
+    public void setSinistra(ArrayList<Integer> sinistra) {
+        this.sinistra = new ArrayList<Integer>(sinistra);
     }
 
-    public int[] getCentrale() {
-        return centrale;
+    public ArrayList<Integer> getCentrale() {
+        return new ArrayList<Integer>(centrale);
     }
 
-    public void setCentrale(int[] centrale) {
-        this.centrale = centrale;
+    public void setCentrale(ArrayList<Integer> centrale) {
+        this.centrale = new ArrayList<Integer>(centrale);
     }
 
-    public int[] getDestra() {
-        return destra;
+    public ArrayList<Integer> getDestra() {
+        return new ArrayList<Integer>(destra);
     }
 
-    public void setDestra(int[] destra) {
-        this.destra = destra;
+    public void setDestra(ArrayList<Integer> destra) {
+        this.destra = new ArrayList<Integer>(destra);
     }
 
-    public int getContSinistra() {
-        return contSinistra;
+    public int getNumeroSpettatori() {
+        return numeroSpettatori;
     }
 
-    public void setContSinistra(int contSinistra) {
-        this.contSinistra = contSinistra;
+    public void setNumeroSpettatori(int numeroSpettatori) {
+
+        if (numeroSpettatori > 0 && numeroSpettatori <= 300) {
+            this.numeroSpettatori = numeroSpettatori;
+        }
     }
 
-    public int getContCentrale() {
-        return contCentrale;
-    }
+    public void assegnaBiglietti() {
 
-    public void setContCentrale(int contCentrale) {
-        this.contCentrale = contCentrale;
-    }
-
-    public int getContDestra() {
-        return contDestra;
-    }
-
-    public void setContDestra(int contDestra) {
-        this.contDestra = contDestra;
-    }
-
-    public void assegnaBiglietti(int spettatori) {
-
-        for (int i = 0; i < spettatori; i++) {
+        for (int i = 0; i < getNumeroSpettatori(); i++) {
 
             int biglietto = i + 1;
 
             if (i % 3 == 0) {
-                getCentrale()[getContCentrale()] = biglietto;
-                setContCentrale(getContCentrale() + 1);
+                centrale.add(biglietto);
             }
             else if (i % 3 == 1) {
-                getSinistra()[getContSinistra()] = biglietto;
-                setContSinistra(getContSinistra() + 1);
+                sinistra.add(biglietto);
             }
             else {
-                getDestra()[getContDestra()] = biglietto;
-                setContDestra(getContDestra() + 1);
+                destra.add(biglietto);
             }
         }
     }
 
-    public void stampaBiglietti() {
+    public void stampaRiepilogo() {
 
-        System.out.print("Zona sinistra: ");
+        System.out.println("Zona sinistra: " + getSinistra());
 
-        for (int i = 0; i < getContSinistra(); i++) {
-            System.out.print(getSinistra()[i] + " ");
-        }
+        System.out.println("Zona centrale: " + getCentrale());
 
-        System.out.println();
-
-        System.out.print("Zona centrale: ");
-
-        for (int i = 0; i < getContCentrale(); i++) {
-            System.out.print(getCentrale()[i] + " ");
-        }
+        System.out.println("Zona destra: " + getDestra());
 
         System.out.println();
 
-        System.out.print("Zona destra: ");
+        System.out.println("Assegnati " + getSinistra().size() + " posti a sinistra, " + getCentrale().size() + " posti al centro, " + getDestra().size() + " posti a destra.");
 
-        for (int i = 0; i < getContDestra(); i++) {
-            System.out.print(getDestra()[i] + " ");
-        }
-
-        System.out.println();
-        
-        System.out.println("Assegnati " + getContSinistra() + " posti a sinistra, " + getContCentrale() + " posti al centro, " + getContDestra() + " posti a destra.");
-        
+        System.out.println("Totale spettatori: " +
+                (getSinistra().size() + getCentrale().size() +
+                getDestra().size()));
     }
 }

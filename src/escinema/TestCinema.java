@@ -1,6 +1,6 @@
 package escinema;
 
-import java.util.Scanner; 
+import java.util.Scanner;
 
 public class TestCinema {
 
@@ -10,16 +10,26 @@ public class TestCinema {
 
         Cinema cinema = new Cinema();
 
-        System.out.println("Inserisci il numero di spettatori:");
-        int spettatori = input.nextInt();
+        int spettatori;
 
-        if (spettatori <=0 || spettatori > 300) {
-            System.out.println("Numero di spettatori non valido.");
-        }
-        else {
-            cinema.assegnaBiglietti(spettatori);
-            cinema.stampaBiglietti();
-        }
+        do {
+            System.out.println("Inserisci il numero di spettatori:");
+            spettatori = input.nextInt();
+
+            if (spettatori <= 0) {
+                System.out.println("Numero non valido. Riprova.");
+            }
+            else if (spettatori > 300) {
+                System.out.println("Posti insufficienti! La capienza massima è 300.");
+            }
+
+        } while (spettatori <= 0 || spettatori > 300);
+
+        cinema.setNumeroSpettatori(spettatori);
+
+        cinema.assegnaBiglietti();
+
+        cinema.stampaRiepilogo();
 
         input.close();
     }
