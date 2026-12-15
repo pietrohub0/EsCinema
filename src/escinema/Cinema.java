@@ -8,31 +8,40 @@ public class Cinema {
     private ArrayList<Integer> sinistra = new ArrayList<Integer>();
     private ArrayList<Integer> centrale = new ArrayList<Integer>();
     private ArrayList<Integer> destra = new ArrayList<Integer>();
+    private ArrayList<Integer> listaAttesa = new ArrayList<Integer>();
 
     private int numeroSpettatori;
 
     public ArrayList<Integer> getSinistra() {
-        return new ArrayList<Integer>(sinistra);
+        return sinistra;
     }
 
     public void setSinistra(ArrayList<Integer> sinistra) {
-        this.sinistra = new ArrayList<Integer>(sinistra);
+        this.sinistra = sinistra;
     }
 
     public ArrayList<Integer> getCentrale() {
-        return new ArrayList<Integer>(centrale);
+        return centrale;
     }
 
     public void setCentrale(ArrayList<Integer> centrale) {
-        this.centrale = new ArrayList<Integer>(centrale);
+        this.centrale = centrale;
     }
 
     public ArrayList<Integer> getDestra() {
-        return new ArrayList<Integer>(destra);
+        return destra;
     }
 
     public void setDestra(ArrayList<Integer> destra) {
-        this.destra = new ArrayList<Integer>(destra);
+        this.destra = destra;
+    }
+
+    public ArrayList<Integer> getListaAttesa() {
+        return listaAttesa;
+    }
+
+    public void setListaAttesa(ArrayList<Integer> listaAttesa) {
+        this.listaAttesa = listaAttesa;
     }
 
     public int getNumeroSpettatori() {
@@ -40,8 +49,7 @@ public class Cinema {
     }
 
     public void setNumeroSpettatori(int numeroSpettatori) {
-
-        if (numeroSpettatori > 0 && numeroSpettatori <= 300) {
+        if (numeroSpettatori > 0) {
             this.numeroSpettatori = numeroSpettatori;
         }
     }
@@ -52,14 +60,21 @@ public class Cinema {
 
             int biglietto = i + 1;
 
-            if (i % 3 == 0) {
-                centrale.add(biglietto);
-            }
-            else if (i % 3 == 1) {
-                sinistra.add(biglietto);
+            if (i < 300) {
+
+                if (i % 3 == 0) {
+                    getCentrale().add(biglietto);
+                }
+                else if (i % 3 == 1) {
+                    getSinistra().add(biglietto);
+                }
+                else {
+                    getDestra().add(biglietto);
+                }
+
             }
             else {
-                destra.add(biglietto);
+                getListaAttesa().add(biglietto);
             }
         }
     }
@@ -74,10 +89,17 @@ public class Cinema {
 
         System.out.println();
 
-        System.out.println("Assegnati " + getSinistra().size() + " posti a sinistra, " + getCentrale().size() + " posti al centro, " + getDestra().size() + " posti a destra.");
+        System.out.println("Posti assegnati a sinistra: " + getSinistra().size());
 
-        System.out.println("Totale spettatori: " +
-                (getSinistra().size() + getCentrale().size() +
-                getDestra().size()));
+        System.out.println("Posti assegnati al centro: " + getCentrale().size());
+
+        System.out.println("Posti assegnati a destra: " + getDestra().size());
+
+        System.out.println("Totale posti occupati: " +
+                (getSinistra().size() + getCentrale().size() + getDestra().size()));
+
+        System.out.println("Spettatori in lista d'attesa: " + getListaAttesa().size());
+
+        System.out.println("Biglietti in lista d'attesa: " + getListaAttesa());
     }
 }

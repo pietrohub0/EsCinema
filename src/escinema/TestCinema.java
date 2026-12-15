@@ -19,11 +19,8 @@ public class TestCinema {
             if (spettatori <= 0) {
                 System.out.println("Numero non valido. Riprova.");
             }
-            else if (spettatori > 300) {
-                System.out.println("Posti insufficienti! La capienza massima è 300.");
-            }
 
-        } while (spettatori <= 0 || spettatori > 300);
+        } while (spettatori <= 0);
 
         cinema.setNumeroSpettatori(spettatori);
 
