@@ -29,5 +29,7 @@ public class TestCinema {
         cinema.stampaRiepilogo();
 
         input.close();
+
+        System.exit(0);
     }
 }

@@ -8,9 +8,9 @@ public class Cinema {
     private ArrayList<Integer> sinistra = new ArrayList<Integer>();
     private ArrayList<Integer> centrale = new ArrayList<Integer>();
     private ArrayList<Integer> destra = new ArrayList<Integer>();
-    private ArrayList<Integer> listaAttesa = new ArrayList<Integer>();
 
     private int numeroSpettatori;
+    private int spettatoriEsclusi;
 
     public ArrayList<Integer> getSinistra() {
         return sinistra;
@@ -36,14 +36,6 @@ public class Cinema {
         this.destra = destra;
     }
 
-    public ArrayList<Integer> getListaAttesa() {
-        return listaAttesa;
-    }
-
-    public void setListaAttesa(ArrayList<Integer> listaAttesa) {
-        this.listaAttesa = listaAttesa;
-    }
-
     public int getNumeroSpettatori() {
         return numeroSpettatori;
     }
@@ -54,52 +46,64 @@ public class Cinema {
         }
     }
 
+    public int getSpettatoriEsclusi() {
+        return spettatoriEsclusi;
+    }
+
     public void assegnaBiglietti() {
 
-        for (int i = 0; i < getNumeroSpettatori(); i++) {
+        spettatoriEsclusi = 0;
+
+        for (int i = 0; i < getNumeroSpettatori() && i < 300; i++) {
 
             int biglietto = i + 1;
 
-            if (i < 300) {
-
-                if (i % 3 == 0) {
-                    getCentrale().add(biglietto);
-                }
-                else if (i % 3 == 1) {
-                    getSinistra().add(biglietto);
-                }
-                else {
-                    getDestra().add(biglietto);
-                }
-
+            if (i % 3 == 0) {
+                getCentrale().add(biglietto);
+            }
+            else if (i % 3 == 1) {
+                getSinistra().add(biglietto);
             }
             else {
-                getListaAttesa().add(biglietto);
+                getDestra().add(biglietto);
             }
+        }
+
+        if (getNumeroSpettatori() > 300) {
+            spettatoriEsclusi = getNumeroSpettatori() - 300;
         }
     }
 
     public void stampaRiepilogo() {
 
-        System.out.println("Zona sinistra: " + getSinistra());
+        System.out.println("Zona sinistra:");
+        for (int i = 0; i < getSinistra().size(); i++) {
+            System.out.print(getSinistra().get(i) + " ");
+        }
 
-        System.out.println("Zona centrale: " + getCentrale());
+        System.out.println("\n");
 
-        System.out.println("Zona destra: " + getDestra());
+        System.out.println("Zona centrale:");
+        for (int i = 0; i < getCentrale().size(); i++) {
+            System.out.print(getCentrale().get(i) + " ");
+        }
 
-        System.out.println();
+        System.out.println("\n");
+
+        System.out.println("Zona destra:");
+        for (int i = 0; i < getDestra().size(); i++) {
+            System.out.print(getDestra().get(i) + " ");
+        }
+
+        System.out.println("\n");
 
         System.out.println("Posti assegnati a sinistra: " + getSinistra().size());
-
         System.out.println("Posti assegnati al centro: " + getCentrale().size());
-
         System.out.println("Posti assegnati a destra: " + getDestra().size());
 
         System.out.println("Totale posti occupati: " +
                 (getSinistra().size() + getCentrale().size() + getDestra().size()));
 
-        System.out.println("Spettatori in lista d'attesa: " + getListaAttesa().size());
-
-        System.out.println("Biglietti in lista d'attesa: " + getListaAttesa());
+        System.out.println("Spettatori esclusi: " + getSpettatoriEsclusi());
     }
 }
